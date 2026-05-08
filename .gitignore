@@ -1,0 +1,5 @@
+.claude/
+*.env
+*.secret
+Thumbs.db
+.DS_Store

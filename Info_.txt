@@ -1,0 +1,41 @@
+  Annotations
+
+  ┌──────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────┐
+  │          Choix           │                                       Pourquoi                                       │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ « M. Cecconi » dès le    │ Identifie immédiatement le destinataire — il sait que c'est pour lui                 │
+  │ 1er mot                  │ personnellement, pas un spam de masse.                                               │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ « Konan d'AlpesLeads »   │ Donner un prénom + structure rassure plus qu'un numéro inconnu seul.                 │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ Lien sur sa propre ligne │ Un lien collé à du texte se clique moins. Une ligne dédiée = un tap propre sur       │
+  │                          │ mobile.                                                                              │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ « gratuitement »         │ Mot magique en SMS — désamorce la méfiance en 12 caractères.                         │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ « pas de souci »         │ Le langage de la rue, pas du marketing. Important avec un artisan.                   │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ Pas d'émoji, pas de !!   │ Un sms commercial avec emoji 😊 = poubelle automatique pour un homme de 60+ ans.     │
+  ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────┤
+  │ Numéro à la fin          │ Permet le rappel direct depuis le carnet de contacts iPhone (il appuie longtemps sur │
+  │                          │  le numéro).                                                                         │
+  └──────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────┘
+
+  ---
+  Conseils d'envoi
+
+  - Meilleur créneau : mardi-jeudi entre 11h-12h30 ou 14h-16h (pause chantier, il regarde son tel).
+  - À éviter : lundi matin (semaine qui démarre, agacé), vendredi après-midi (week-end en tête).
+  - Délai email → SMS : attendre 3 jours minimum après le mail. Le SMS arrive comme un rappel, pas un harcèlement.
+  - Si pas de réponse au SMS à J+5 : un seul appel entre 11h30 et 12h, voicemail laissé si il ne décroche pas. Ensuite
+  on lâche.
+
+  ---
+  Bonus : message vocal (si tu tombes sur la messagerie)
+
+  ▎ « Bonjour Monsieur Cecconi, c'est Konan ANAKY de l'agence AlpesLeads à Chambéry. Je vous appelle juste à propos d'un
+  ▎  aperçu de site internet que j'ai construit pour vous, gratuitement, en m'inspirant du vôtre. Vous pouvez le voir à
+  ▎ l'adresse stephane-peinture-chambery.alpesleads.fr. Si ça vous plaît, rappelez-moi au 06 16 69 74 57. Sinon, pas de
+  ▎ souci. Bonne journée. »
+
+  Court, on se présente, on dit pourquoi, on donne le lien (ou plutôt l'URL prononçable), on rassure, on raccroche.

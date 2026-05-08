@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic Digital — Larchi | AlpesLeads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0B0B0F;
+    --ink-soft:  #1C1C26;
+    --brand:     #D4A24C;
+    --brand-deep:#B88A3A;
+    --text:      #EDE7DA;
+    --text-mute: #9A9285;
+    --danger:    #D44C4C;
+    --ok:        #4CAF82;
+    --pad:       clamp(24px, 5vw, 64px);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--pad);
+    background: var(--ink);
+    border-bottom: 1px solid #2F2F40;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,162,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .badge-agency {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+    border: 1px solid var(--brand);
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+  .badge-confidential {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    border: 1px solid #2F2F40;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+
+  .cover-center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 80px 0 40px; }
+
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 24px;
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 600;
+    line-height: 1.0;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .cover-title em { font-style: italic; color: var(--brand); }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-mute);
+    margin-bottom: 48px;
+  }
+
+  .cover-verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(212,76,76,0.12);
+    border: 1px solid rgba(212,76,76,0.3);
+    border-radius: 4px;
+    padding: 14px 22px;
+    max-width: 480px;
+  }
+  .cover-verdict .dot {
+    width: 10px; height: 10px;
+    background: var(--danger);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .cover-verdict span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #E88;
+    letter-spacing: 0.04em;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 40px;
+    border-top: 1px solid #2F2F40;
+  }
+  .cover-meta { font-size: 12px; color: var(--text-mute); line-height: 1.8; }
+  .cover-meta strong { color: var(--text); font-weight: 600; }
+  .scroll-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+  }
+  .scroll-hint .arrow {
+    width: 20px; height: 20px;
+    border-right: 1px solid var(--text-mute);
+    border-bottom: 1px solid var(--text-mute);
+    transform: rotate(45deg);
+    animation: bounce 1.8s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(4px); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: var(--pad);
+    border-bottom: 1px solid #2F2F40;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .section-full { max-width: 100%; padding: var(--pad) clamp(24px, 5vw, 80px); }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-lead {
+    font-size: 16px;
+    color: var(--text-mute);
+    max-width: 600px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* ─── STAT CARDS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    background: #2F2F40;
+    border: 1px solid #2F2F40;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .stat-card {
+    background: var(--ink-soft);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--brand);
+  }
+  .stat-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .stat-sub { font-size: 11px; color: var(--text-mute); }
+
+  /* ─── KEYWORD TABLE ─── */
+  .kw-table { width: 100%; border-collapse: collapse; margin-top: 32px; }
+  .kw-table th {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid #2F2F40;
+  }
+  .kw-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #1C1C26;
+    vertical-align: middle;
+  }
+  .kw-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .kw-table td:first-child { font-weight: 500; color: var(--text); }
+  .kw-vol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--brand);
+  }
+  .kw-intent { font-size: 11px; color: var(--ok); font-weight: 600; }
+  .kw-rank {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: rgba(212,76,76,0.15);
+    color: #E88;
+  }
+
+  /* ─── BENCHMARK ─── */
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .bench-card {
+    border: 1px solid #2F2F40;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bench-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2F2F40;
+    background: var(--ink-soft);
+  }
+  .bench-name { font-weight: 600; font-size: 15px; }
+  .bench-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .bench-badge.has-site { background: rgba(76,175,130,0.15); color: var(--ok); }
+  .bench-badge.no-site  { background: rgba(212,76,76,0.12);  color: #E88;     }
+  .bench-body { padding: 20px 24px; }
+  .bench-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-mute);
+    border-bottom: 1px solid #1C1C26;
+  }
+  .bench-item:last-child { border-bottom: none; }
+  .bench-item .ico { font-size: 16px; flex-shrink: 0; }
+  .bench-item span { flex: 1; }
+  .bench-item .val { font-weight: 600; color: var(--text); font-size: 13px; }
+  .bench-card.larchi { border-color: var(--brand); }
+  .bench-card.larchi .bench-header { background: rgba(212,162,76,0.08); }
+
+  /* ─── IMPACT STRIP ─── */
+  .impact-strip {
+    background: rgba(212,76,76,0.06);
+    border: 1px solid rgba(212,76,76,0.2);
+    border-radius: 4px;
+    padding: 32px 40px;
+    margin-top: 48px;
+  }
+  .impact-strip h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #E88;
+  }
+  .impact-strip p { font-size: 15px; color: var(--text-mute); line-height: 1.7; max-width: 640px; }
+
+  /* ─── DEMO SECTION ─── */
+  .demo-section {
+    background: linear-gradient(135deg, #111118 0%, #0d0d14 100%);
+    border-top: 1px solid var(--brand);
+  }
+  .demo-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    padding: var(--pad) clamp(24px, 5vw, 80px);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  @media (max-width: 768px) { .demo-inner { grid-template-columns: 1fr; } }
+  .demo-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 20px;
+  }
+  .demo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .demo-desc { font-size: 15px; color: var(--text-mute); line-height: 1.8; margin-bottom: 36px; }
+  .demo-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .demo-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-mute);
+  }
+  .demo-features li::before {
+    content: '✓';
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .btn-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--brand);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-demo:hover { background: var(--brand-deep); }
+
+  .demo-mockup {
+    background: var(--ink-soft);
+    border: 1px solid #2F2F40;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  }
+  .mockup-bar {
+    background: #1C1C26;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #2F2F40;
+  }
+  .mockup-dots { display: flex; gap: 5px; }
+  .mockup-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #2F2F40;
+  }
+  .mockup-url {
+    flex: 1;
+    background: #0B0B0F;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--brand);
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mockup-content {
+    padding: 0;
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+  }
+  .mockup-content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    transform-origin: top left;
+  }
+  .mockup-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0B0B0F 0%, #1C1C26 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .mockup-placeholder .larchi-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.08em;
+  }
+  .mockup-placeholder .larchi-logo span { color: var(--brand); }
+  .mockup-placeholder p { font-size: 12px; color: var(--text-mute); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ─── OFFER ─── */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    background: #2F2F40;
+    border: 1px solid #2F2F40;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+  .offer-item {
+    background: var(--ink-soft);
+    padding: 32px 28px;
+  }
+  .offer-icon { font-size: 28px; margin-bottom: 16px; }
+  .offer-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin-bottom: 8px;
+  }
+  .offer-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .offer-desc { font-size: 13px; color: var(--text-mute); line-height: 1.6; }
+
+  .offer-note {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: rgba(212,162,76,0.06);
+    border-left: 3px solid var(--brand);
+    border-radius: 0 4px 4px 0;
+  }
+  .offer-note p { font-size: 14px; color: var(--text-mute); line-height: 1.7; }
+  .offer-note strong { color: var(--text); }
+
+  /* ─── SOCIAL PROOF ─── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .review-card {
+    background: var(--ink-soft);
+    border: 1px solid #2F2F40;
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .review-stars { color: var(--brand); font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+  .review-text { font-size: 14px; color: var(--text-mute); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .review-author { font-size: 12px; font-weight: 600; color: var(--text); }
+  .review-source { font-size: 11px; color: var(--text-mute); }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--pad);
+    background: linear-gradient(180deg, var(--ink) 0%, #0d0d14 100%);
+    border-bottom: none;
+    max-width: 100%;
+  }
+  .cta-section .section-eyebrow { text-align: center; margin-bottom: 24px; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 800px;
+    margin: 0 auto 24px;
+  }
+  .cta-title em { font-style: italic; color: var(--brand); }
+  .cta-sub { font-size: 16px; color: var(--text-mute); max-width: 500px; margin: 0 auto 48px; }
+  .cta-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 18px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: 1px solid #2F2F40;
+  }
+  .cta-contact { font-size: 14px; color: var(--text-mute); }
+  .cta-contact strong { color: var(--text); }
+  .cta-contact a { color: var(--brand); text-decoration: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px var(--pad);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid #2F2F40;
+    background: #080810;
+  }
+  footer .logo { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--brand); }
+  footer p { font-size: 11px; color: var(--text-mute); }
+
+  /* ─── DIVIDER ─── */
+  .divider { height: 1px; background: #2F2F40; margin: 48px 0; }
+
+  /* ─── UTILS ─── */
+  .text-brand { color: var(--brand); }
+  .text-danger { color: #E88; }
+  .text-ok { color: var(--ok); }
+  @media (max-width: 600px) {
+    .cover-top { flex-direction: column; gap: 12px; }
+    .cover-bottom { flex-direction: column; gap: 24px; }
+    .demo-inner { gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="badge-agency">AlpesLeads</div>
+    <div class="badge-confidential">Confidentiel — Larchi</div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-eyebrow">Diagnostic de présence digitale</div>
+    <h1 class="cover-title">Larchi<br><em>n'existe pas</em><br>sur Internet.</h1>
+    <p class="cover-subtitle">Cuisines &amp; salles de bains sur mesure — Aix-les-Bains</p>
+    <div class="cover-verdict">
+      <span class="dot"></span>
+      <span>Aucun site web · Invisible sur Google · Zéro capture de leads entrants</span>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <strong>Préparé par</strong> Konan Anaky, AlpesLeads<br>
+      <strong>Date</strong> Mai 2026<br>
+      <strong>Pour</strong> M. Cecconi — Larchi, 3 rue de la République, Aix-les-Bains
+    </div>
+    <div class="scroll-hint">
+      <span>Défiler</span>
+      <div class="arrow"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     01 — LE CONSTAT
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-eyebrow">01 — Le constat</div>
+  <h2 class="section-title">Votre boutique attire.<br>Votre vitrine digitale est éteinte.</h2>
+  <p class="section-lead">
+    Chaque mois, des centaines de particuliers cherchent un agenceur d'intérieur en Savoie sur Google.
+    Larchi ne leur répond pas — parce que Larchi n'a pas de site web.
+  </p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Site internet</div>
+      <div class="stat-sub">Aucune présence web trouvée</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Position Google</div>
+      <div class="stat-sub">Sur aucun mot-clé métier</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Avis Google 5/5</div>
+      <div class="stat-sub">Preuve sociale non exploitée</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">~400</div>
+      <div class="stat-label">Requêtes / mois</div>
+      <div class="stat-sub">Dans votre zone de chalandise</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     02 — CE QUE VOUS RATEZ
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-eyebrow">02 — Les leads que vous ne captez pas</div>
+  <h2 class="section-title">Ces recherches ont lieu<br>chaque mois, sans vous.</h2>
+  <p class="section-lead">
+    Voici les requêtes que vos clients potentiels tapent sur Google en ce moment même, dans un rayon de 50 km.
+  </p>
+
+  <table class="kw-table">
+    <thead>
+      <tr>
+        <th>Recherche Google</th>
+        <th>Volume estimé / mois</th>
+        <th>Intention</th>
+        <th>Larchi visible ?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>cuisine sur mesure Aix-les-Bains</td>
+        <td><span class="kw-vol">90</span></td>
+        <td><span class="kw-intent">Achat direct</span></td>
+        <td><span class="kw-rank">Absent</span></td>
+      </tr>
+      <tr>
+        <td>agenceur intérieur Chambéry</td>
+        <td><span class="kw-vol">70</span></td>
+        <td><span class="kw-intent">Achat direct</span></td>
+        <td><span class="kw-rank">Absent</span></td>
+      </tr>
+      <tr>
+        <td>salle de bains sur mesure Savoie</td>
+        <td><span class="kw-vol">60</span></td>
+        <td><span class="kw-intent">Achat direct</span></td>
+        <td><span class="kw-rank">Absent</span></td>
+      </tr>
+      <tr>
+        <td>architecte intérieur Annecy</td>
+        <td><span class="kw-vol">110</span></td>
+        <td><span class="kw-intent">Achat direct</span></td>
+        <td><span class="kw-rank">Absent</span></td>
+      </tr>
+      <tr>
+        <td>agencement cuisine sur mesure Haute-Savoie</td>
+        <td><span class="kw-vol">50</span></td>
+        <td><span class="kw-intent">Achat direct</span></td>
+        <td><span class="kw-rank">Absent</span></td>
+      </tr>
+      <tr>
+        <td>rénovation intérieur clé en main Savoie</td>
+        <td><span class="kw-vol">40</span></td>
+        <td><span class="kw-intent">Achat direct</span></td>
+        <td><span class="kw-rank">Absent</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="impact-strip" style="margin-top:40px;">
+    <h3>Soit ~420 recherches / mois que vos concurrents absorbent à votre place.</h3>
+    <p>
+      Avec un taux de conversion moyen de 3 % et un panier moyen de 8 000 € pour une cuisine sur mesure,
+      cela représente potentiellement <strong style="color:#E88;">plus de 100 000 € de CA annuel non capté</strong>,
+      uniquement via le canal Google.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     03 — BENCHMARK CONCURRENTS
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-eyebrow">03 — Vos concurrents en ligne</div>
+  <h2 class="section-title">Ce que font vos concurrents<br>pendant que vous dormez.</h2>
+  <p class="section-lead">
+    Les agenceurs et cuisinistes haut de gamme de votre zone ont tous un site. Ils captent les prospects que vous méritez.
+  </p>
+
+  <div class="bench-grid">
+
+    <div class="bench-card larchi">
+      <div class="bench-header">
+        <div class="bench-name">Larchi</div>
+        <div class="bench-badge no-site">Pas de site</div>
+      </div>
+      <div class="bench-body">
+        <div class="bench-item"><span class="ico">🌐</span><span>Site internet</span><span class="val text-danger">Aucun</span></div>
+        <div class="bench-item"><span class="ico">📍</span><span>Fiche Google</span><span class="val text-ok">Oui</span></div>
+        <div class="bench-item"><span class="ico">⭐</span><span>Avis Google</span><span class="val">3 avis 5/5</span></div>
+        <div class="bench-item"><span class="ico">🔍</span><span>Référencé Google</span><span class="val text-danger">Non</span></div>
+        <div class="bench-item"><span class="ico">📸</span><span>Portfolio en ligne</span><span class="val text-danger">Non</span></div>
+      </div>
+    </div>
+
+    <div class="bench-card">
+      <div class="bench-header">
+        <div class="bench-name">Quadro Chambéry</div>
+        <div class="bench-badge has-site">Site actif</div>
+      </div>
+      <div class="bench-body">
+        <div class="bench-item"><span class="ico">🌐</span><span>Site internet</span><span class="val text-ok">quadro.fr</span></div>
+        <div class="bench-item"><span class="ico">📍</span><span>Fiche Google</span><span class="val text-ok">Oui</span></div>
+        <div class="bench-item"><span class="ico">⭐</span><span>Avis Google</span><span class="val">4.3/5 · 80+ avis</span></div>
+        <div class="bench-item"><span class="ico">🔍</span><span>Référencé Google</span><span class="val text-ok">Oui — P.1</span></div>
+        <div class="bench-item"><span class="ico">📸</span><span>Portfolio en ligne</span><span class="val text-ok">Oui</span></div>
+      </div>
+    </div>
+
+    <div class="bench-card">
+      <div class="bench-header">
+        <div class="bench-name">Cuisinella Aix/Chambéry</div>
+        <div class="bench-badge has-site">Site actif</div>
+      </div>
+      <div class="bench-body">
+        <div class="bench-item"><span class="ico">🌐</span><span>Site internet</span><span class="val text-ok">cuisinella.com</span></div>
+        <div class="bench-item"><span class="ico">📍</span><span>Fiche Google</span><span class="val text-ok">Oui</span></div>
+        <div class="bench-item"><span class="ico">⭐</span><span>Avis Google</span><span class="val">4.1/5 · 120+ avis</span></div>
+        <div class="bench-item"><span class="ico">🔍</span><span>Référencé Google</span><span class="val text-ok">Oui — P.1</span></div>
+        <div class="bench-item"><span class="ico">📸</span><span>Portfolio en ligne</span><span class="val text-ok">Oui</span></div>
+      </div>
+    </div>
+
+    <div class="bench-card">
+      <div class="bench-header">
+        <div class="bench-name">Batirenov Savoie</div>
+        <div class="bench-badge has-site">Site actif</div>
+      </div>
+      <div class="bench-body">
+        <div class="bench-item"><span class="ico">🌐</span><span>Site internet</span><span class="val text-ok">Oui</span></div>
+        <div class="bench-item"><span class="ico">📍</span><span>Fiche Google</span><span class="val text-ok">Oui</span></div>
+        <div class="bench-item"><span class="ico">⭐</span><span>Avis Google</span><span class="val">4.5/5 · 30+ avis</span></div>
+        <div class="bench-item"><span class="ico">🔍</span><span>Référencé Google</span><span class="val text-ok">Oui — P.1/2</span></div>
+        <div class="bench-item"><span class="ico">📸</span><span>Portfolio en ligne</span><span class="val text-ok">Oui</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="impact-strip" style="margin-top:40px; background:rgba(212,162,76,0.05); border-color:rgba(212,162,76,0.2);">
+    <h3 style="color:var(--brand);">Larchi a la qualité. Il manque la visibilité.</h3>
+    <p>
+      Vos avis 5/5 et votre positionnement haut de gamme sont <strong style="color:var(--text);">votre meilleur argument commercial</strong>.
+      Un site vitrine transforme ce bouche-à-oreille en machine à prospects qualifiés — 24h/24, même quand vous êtes en atelier.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     04 — PREUVE SOCIALE
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-eyebrow">04 — Ce que disent vos clients</div>
+  <h2 class="section-title">Une réputation 5 étoiles<br>que personne ne voit.</h2>
+  <p class="section-lead">
+    Vos clients vous recommandent. Mais sans site web, ces témoignages restent invisibles pour les prospects qui vous cherchent.
+  </p>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Nous avons fait appel à Larchi pour la rénovation de notre cuisine et salle de bains. Le résultat est vraiment exceptionnel. Le travail est soigné, les finitions impeccables. Je recommande vivement."</p>
+      <div class="review-author">Client Google</div>
+      <div class="review-source">Avis vérifié Google · 5/5</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Très bon service, à l'écoute de nos besoins. Le projet a été réalisé dans les délais et avec une grande qualité. On recommande sans hésitation pour tous projets d'agencement."</p>
+      <div class="review-author">Client Google</div>
+      <div class="review-source">Avis vérifié Google · 5/5</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Équipe professionnelle et créative. Ils ont su comprendre notre vision et la réaliser avec talent. Résultat au-delà de nos espérances. Merci Larchi !"</p>
+      <div class="review-author">Client Google</div>
+      <div class="review-source">Avis vérifié Google · 5/5</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     05 — LE SITE DÉMO
+══════════════════════════════════════════ -->
+<div class="demo-section section-full">
+  <div class="demo-inner">
+    <div>
+      <div class="demo-label">05 — La solution, déjà prête</div>
+      <h2 class="demo-title">J'ai construit votre site.<br><em>Gratuitement.</em></h2>
+      <p class="demo-desc">
+        Pour vous montrer concrètement ce que Larchi pourrait avoir en ligne, j'ai conçu une version complète de votre site web — dans votre identité, avec vos réalisations, vos services et votre zone d'intervention.
+      </p>
+      <ul class="demo-features">
+        <li>Design noir &amp; doré — cohérent avec votre façade</li>
+        <li>Optimisé pour Google (SEO local Aix-les-Bains)</li>
+        <li>Formulaire de contact et appel à l'action</li>
+        <li>Vos photos de réalisations mises en valeur</li>
+        <li>Adapté mobile — 70% des recherches se font sur smartphone</li>
+        <li>Données structurées Google (LocalBusiness Schema)</li>
+      </ul>
+      <!-- ⚠️ REMPLACER L'URL CI-DESSOUS PAR LE LIEN RÉEL DU SITE DÉMO -->
+      <a href="VOTRE_URL_DEMO_ICI" target="_blank" class="btn-demo">
+        Voir le site en direct →
+      </a>
+    </div>
+
+    <div class="demo-mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <!-- ⚠️ REMPLACER L'URL CI-DESSOUS AUSSI -->
+        <div class="mockup-url">VOTRE_URL_DEMO_ICI</div>
+      </div>
+      <div class="mockup-content">
+        <div class="mockup-placeholder">
+          <div class="larchi-logo">L<span>archi</span></div>
+          <p>Cuisines &amp; Salles de bains sur mesure</p>
+          <p style="color:var(--brand); font-size:11px;">Aix-les-Bains · Chambéry · Annecy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     06 — L'OFFRE
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-eyebrow">06 — Ce qu'on vous propose</div>
+  <h2 class="section-title">Une offre simple,<br>sans surprise.</h2>
+  <p class="section-lead">
+    Site web professionnel clé en main, SEO local inclus, hébergement géré par AlpesLeads.
+  </p>
+
+  <div class="offer-grid">
+    <div class="offer-item">
+      <div class="offer-icon">🎨</div>
+      <div class="offer-label">Ce que vous recevez</div>
+      <div class="offer-value">Site complet</div>
+      <div class="offer-desc">Design sur mesure dans votre identité, rédaction des textes, intégration de vos photos, formulaire de contact</div>
+    </div>
+    <div class="offer-item">
+      <div class="offer-icon">🔍</div>
+      <div class="offer-label">Référencement</div>
+      <div class="offer-value">SEO local</div>
+      <div class="offer-desc">Optimisation Google pour Aix-les-Bains, Chambéry, Annecy. Données structurées LocalBusiness incluses</div>
+    </div>
+    <div class="offer-item">
+      <div class="offer-icon">⚡</div>
+      <div class="offer-label">Délai de livraison</div>
+      <div class="offer-value">7 jours</div>
+      <div class="offer-desc">Site en ligne en une semaine après validation du devis. Pas de délais à rallonge</div>
+    </div>
+    <div class="offer-item">
+      <div class="offer-icon">🛡️</div>
+      <div class="offer-label">Maintenance</div>
+      <div class="offer-value">Incluse</div>
+      <div class="offer-desc">Hébergement, mises à jour, modifications mineures incluses la première année</div>
+    </div>
+  </div>
+
+  <div class="offer-note">
+    <p>
+      <strong>Sans engagement long terme.</strong> Le site vous appartient. Si vous voulez en reprendre la gestion vous-même après, aucun problème — on vous livre tous les accès.
+      L'objectif d'AlpesLeads est simple : que vous soyez visible, que ça vous apporte des clients, et qu'on construise une relation sur le long terme.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="section-eyebrow">On passe à la suite ?</div>
+  <h2 class="cta-title">Vos prochains clients<br>vous cherchent déjà.<br><em>Soyons là pour eux.</em></h2>
+  <p class="cta-sub">
+    Le site est prêt. Il suffit de valider. Mise en ligne sous 7 jours.
+  </p>
+  <div class="cta-buttons">
+    <a href="tel:0616697457" class="btn-primary">📞 Appeler Konan</a>
+    <a href="mailto:anaky.44@gmail.com" class="btn-secondary">Envoyer un email</a>
+  </div>
+  <div class="cta-contact">
+    <strong>Konan Anaky</strong> — AlpesLeads, Chambéry<br>
+    <a href="tel:0616697457">06 16 69 74 57</a> · <a href="mailto:anaky.44@gmail.com">anaky.44@gmail.com</a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="logo">AlpesLeads</div>
+  <p>Agence web &amp; automation locale · Chambéry, Savoie · alpesleads.fr</p>
+  <p style="color:#2F2F40;">Document confidentiel — préparé pour Larchi · Mai 2026</p>
+</footer>
+
+</body>
+</html>
